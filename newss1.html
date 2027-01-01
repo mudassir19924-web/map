@@ -1,0 +1,487 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .a{
+        height: 300px;
+        width: 300px;
+        background: linear-gradient(90deg , red , blue , green , cyan);
+        background-size: 1000% 1000%;
+        animation: 2s infinite flow;
+    }
+    @keyframes flow{
+        0%{background-position: 50% 0%;}
+        50%{background-position: 100% 50%;}
+        100%{background-position: 50% 0%;}
+    }
+</style>
+<body>
+
+
+<div class="a"></div>
+
+
+
+
+
+
+
+    
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMAIR — Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="./favicon-32x32.png" type="image/x-icon">
+    <style>
+       
+    </style>
+</head>
+<body>
+
+<!-- PASSWORD OVERLAY -->
+<div id="password-overlay">
+    <div class="password-box">
+        <div class="password-lock-icon"><i class="fas fa-lock"></i></div>
+        <h2>ACCESS REQUIRED</h2>
+        <p>Enter the password to view this portfolio</p>
+        <input type="password" id="password-input" placeholder="Enter Password..." autofocus>
+        <div class="error-msg" id="password-error"></div>
+        <button class="btn btn-primary" onclick="verifyPassword()">
+            <i class="fas fa-unlock-alt"></i> UNLOCK
+        </button>
+    </div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- STARS CANVAS -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- SOCIAL FLOAT -->
+<div class="social-float">
+  <a href="https://github.com/UmairBaloch07" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+  <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+  <a href="https://instagram.com/umair_baloch_07" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+  <a href="https://wa.me/923363216135" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-rings">
+    <div class="loader-ring"></div>
+    <div class="loader-ring"></div>
+    <div class="loader-ring"></div>
+    <div class="loader-ring"></div>
+    <div class="loader-core"></div>
+  </div>
+  <div class="loader-text" data-en="INITIALIZING" data-ur="لوڈ ہو رہا ہے">INITIALIZING</div>
+  <div class="loader-percent" id="loader-pct">0%</div>
+  <div class="loader-bar"><div class="loader-bar-fill" id="loader-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">UMAIR</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#home" data-en="Home" data-ur="ہوم">Home</a></li>
+    <li><a href="#about" data-en="About" data-ur="بارے میں">About</a></li>
+    <li><a href="#skills" data-en="Skills" data-ur="مہارتیں">Skills</a></li>
+    <li><a href="#projects" data-en="Projects" data-ur="پروجیکٹس">Projects</a></li>
+    <li><a href="#experience" data-en="Experience" data-ur="تجربہ">Experience</a></li>
+    <li><a href="#services" data-en="Services" data-ur="خدمات">Services</a></li>
+    <li><a href="#contact" data-en="Contact" data-ur="رابطہ">Contact</a></li>
+  </ul>
+  <div class="nav-controls" id="nav-controls">
+    <button class="ctrl-btn active" id="lang-en" onclick="setLang('en')">EN</button>
+    <button class="ctrl-btn" id="lang-ur" onclick="setLang('ur')">اردو</button>
+    <button class="ctrl-btn" id="theme-toggle" onclick="toggleTheme()">
+      <i class="fas fa-moon"></i>
+    </button>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#home" onclick="closeMenu()" data-en="Home" data-ur="ہوم">Home</a>
+  <a href="#about" onclick="closeMenu()" data-en="About" data-ur="بارے میں">About</a>
+  <a href="#skills" onclick="closeMenu()" data-en="Skills" data-ur="مہارتیں">Skills</a>
+  <a href="#projects" onclick="closeMenu()" data-en="Projects" data-ur="پروجیکٹس">Projects</a>
+  <a href="#experience" onclick="closeMenu()" data-en="Experience" data-ur="تجربہ">Experience</a>
+  <a href="#services" onclick="closeMenu()" data-en="Services" data-ur="خدمات">Services</a>
+  <a href="#contact" onclick="closeMenu()" data-en="Contact" data-ur="رابطہ">Contact</a>
+  <div style="display:flex;gap:1rem;margin-top:1rem">
+    <button class="ctrl-btn" onclick="setLang('en');closeMenu()">EN</button>
+    <button class="ctrl-btn" onclick="setLang('ur');closeMenu()">اردو</button>
+    <button class="ctrl-btn" onclick="toggleTheme()"><i class="fas fa-moon" id="mob-theme-icon"></i></button>
+  </div>
+</div>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <canvas id="matrix-canvas"></canvas>
+  <div class="glow-orb" style="width:500px;height:500px;background:radial-gradient(circle,rgba(180,0,255,0.12),transparent);top:-100px;right:-100px"></div>
+  <div class="glow-orb" style="width:400px;height:400px;background:radial-gradient(circle,rgba(255,0,60,0.08),transparent);bottom:-50px;left:-100px;animation-delay:3s"></div>
+  <div class="hero-content">
+    <div class="hero-tag" data-en="✦ WELCOME TO MY UNIVERSE ✦" data-ur="✦ میری کائنات میں خوش آمدید ✦">✦ WELCOME TO MY UNIVERSE ✦</div>
+    <h1 class="hero-name scanlines">UMAIR</h1>
+    <div class="hero-subtitle"><span id="typed-text"></span><span class="typed-cursor">|</span></div>
+    <p class="hero-desc" data-en="Crafting next-generation digital experiences with code, creativity, and passion for the future of web technology." data-ur="کوڈ، تخلیقیت اور ویب ٹیکنالوجی کے مستقبل سے محبت کے ساتھ نئی نسل کے ڈیجیٹل تجربات بنانا۔">Crafting next-generation digital experiences with code, creativity, and passion for the future of web technology.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary"><i class="fas fa-rocket"></i> <span data-en="Hire Me" data-ur="مجھے ہائر کریں">Hire Me</span></a>
+      <a href="#projects" class="btn btn-outline"><i class="fas fa-eye"></i> <span data-en="View Projects" data-ur="پروجیکٹس دیکھیں">View Projects</span></a>
+      <a href="./cv.png" target="_blank" class="btn btn-ghost"><i class="fas fa-download"></i> <span data-en="Download CV" data-ur="سی وی ڈاؤنلوڈ">Download CV</span></a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span data-en="SCROLL" data-ur="سکرول">SCROLL</span>
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2 data-en="About Me" data-ur="میرے بارے میں">About Me</h2>
+      <p data-en="The developer behind the code" data-ur="کوڈ کے پیچھے ڈویلپر">The developer behind the code</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card reveal" id="about-tilt">
+        <div class="holo-line"></div>
+        <div class="profile-frame">
+          <div class="profile-img"></div>
+          <div class="profile-orbit"></div>
+        </div>
+        <div class="about-name">UMAIR</div>
+        <div class="about-role" data-en="Full Stack Developer" data-ur="فل اسٹیک ڈویلپر">Full Stack Developer</div>
+        <br>
+        <div class="about-info">
+          <div class="info-item"><div class="info-label" data-en="Location" data-ur="مقام">Location</div><div class="info-value">Pakistan 🇵🇰</div></div>
+          <div class="info-item"><div class="info-label" data-en="Status" data-ur="حیثیت">Status</div><div class="info-value" style="color:var(--neon-purple)" data-en="Available" data-ur="دستیاب">Available</div></div>
+          <div class="info-item"><div class="info-label" data-en="Experience" data-ur="تجربہ">Experience</div><div class="info-value" data-en="2+ Years" data-ur="۲+ سال">2+ Years</div></div>
+          <div class="info-item"><div class="info-label" data-en="Freelance" data-ur="فری لانس">Freelance</div><div class="info-value" style="color:#0f0" data-en="Open" data-ur="کھلا">Open</div></div>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <h3 data-en="Crafting Digital Futures" data-ur="ڈیجیٹل مستقبل بنانا">Crafting Digital Futures</h3>
+        <p class="about-text" data-en="I'm Umair, a passionate Full Stack Developer who transforms complex ideas into beautiful, functional digital experiences. My journey in development is driven by an unwavering love for innovation and the endless possibilities of the web." data-ur="میں عمیر ہوں، ایک پرجوش فل اسٹیک ڈویلپر جو پیچیدہ خیالات کو خوبصورت، فعال ڈیجیٹل تجربات میں تبدیل کرتا ہے۔ ترقی میں میرا سفر اختراع کی محبت اور ویب کے لامحدود امکانات سے چلتا ہے۔">I'm Umair, a passionate Full Stack Developer who transforms complex ideas into beautiful, functional digital experiences. My journey in development is driven by an unwavering love for innovation and the endless possibilities of the web.</p>
+        <p class="about-text" data-en="I specialize in building modern, responsive applications using cutting-edge technologies. From sleek user interfaces to powerful backends — I bring visions to life with precision and creativity." data-ur="میں جدید ترین ٹیکنالوجیز استعمال کرتے ہوئے جدید، ریسپانسیو ایپلیکیشنز بنانے میں مہارت رکھتا ہوں۔ صاف ستھرے یوزر انٹرفیس سے لے کر طاقتور بیک اینڈ تک — میں وژن کو درستگی اور تخلیقیت کے ساتھ زندہ کرتا ہوں۔">I specialize in building modern, responsive applications using cutting-edge technologies. From sleek user interfaces to powerful backends — I bring visions to life with precision and creativity.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="#projects" class="btn btn-primary" data-en="View My Work" data-ur="میرا کام دیکھیں">View My Work</a>
+          <a href="#contact" class="btn btn-outline" data-en="Get In Touch" data-ur="رابطہ کریں">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+    <div class="stats-grid" style="margin-top:3rem">
+      <div class="stat-card reveal"><div class="stat-num" data-count="50">0</div><div class="stat-label" data-en="Projects Completed" data-ur="مکمل پروجیکٹس">Projects Completed</div></div>
+      <div class="stat-card reveal"><div class="stat-num" data-count="30">0</div><div class="stat-label" data-en="Happy Clients" data-ur="خوش مؤکل">Happy Clients</div></div>
+      <div class="stat-card reveal"><div class="stat-num" data-count="12">0</div><div class="stat-label" data-en="Technologies" data-ur="ٹیکنالوجیز">Technologies</div></div>
+      <div class="stat-card reveal"><div class="stat-num" data-count="2">0</div><div class="stat-label" data-en="Years Experience" data-ur="سال کا تجربہ">Years Experience</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2 data-en="My Skills" data-ur="میری مہارتیں">My Skills</h2>
+      <p data-en="Technologies I master" data-ur="ٹیکنالوجیز جن میں مہارت ہے">Technologies I master</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal"><div class="skill-icon">🌐</div><div class="skill-name">HTML5</div><div class="skill-bar"><div class="skill-fill" data-pct="95"></div></div><div class="skill-pct">95%</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">🎨</div><div class="skill-name">CSS3</div><div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div><div class="skill-pct">90%</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">⚡</div><div class="skill-name">JavaScript</div><div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div><div class="skill-pct">85%</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">🐘</div><div class="skill-name">PHP</div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div><div class="skill-pct">80%</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">⚙️</div><div class="skill-name">C++</div><div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div><div class="skill-pct">75%</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">🅱️</div><div class="skill-name">Bootstrap</div><div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div><div class="skill-pct">90%</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">⚛️</div><div class="skill-name">React</div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div><div class="skill-pct">78%</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">🔥</div><div class="skill-name">Firebase</div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div><div class="skill-pct">72%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2 data-en="My Projects" data-ur="میرے پروجیکٹس">My Projects</h2>
+      <p data-en="Handcrafted with passion" data-ur="جذبے کے ساتھ بنائے گئے">Handcrafted with passion</p>
+    </div>
+    <div class="projects-filter reveal">
+      <button class="filter-btn active" data-filter="all" data-en="All" data-ur="سب">All</button>
+      <button class="filter-btn" data-filter="web" data-en="Web" data-ur="ویب">Web</button>
+      <button class="filter-btn" data-filter="app" data-en="App" data-ur="ایپ">App</button>
+      <button class="filter-btn" data-filter="ui" data-en="UI/UX" data-ur="یو آئی">UI/UX</button>
+    </div>
+    <div class="projects-grid" id="projects-grid">
+      <div class="project-card reveal" data-cat="web">
+        <div class="project-img">🛒</div>
+        <div class="project-body">
+          <div class="project-title" data-en="E-Commerce Platform" data-ur="ای کامرس پلیٹ فارم">E-Commerce Platform</div>
+          <div class="project-desc" data-en="Full-featured online store with cart, auth & payments." data-ur="کارٹ، توثیق اور ادائیگی کے ساتھ آن لائن اسٹور۔">Full-featured online store with cart, auth & payments.</div>
+          <div class="project-tags"><span class="tag">React</span><span class="tag">Firebase</span><span class="tag">CSS3</span></div>
+          <div class="project-links"><a href="#">Live Demo</a><a href="#">GitHub</a></div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="app">
+        <div class="project-img">📊</div>
+        <div class="project-body">
+          <div class="project-title" data-en="Dashboard Analytics" data-ur="ڈیش بورڈ اینالیٹکس">Dashboard Analytics</div>
+          <div class="project-desc" data-en="Real-time data dashboard with interactive charts." data-ur="انٹرایکٹو چارٹس کے ساتھ ریئل ٹائم ڈیٹا ڈیش بورڈ۔">Real-time data dashboard with interactive charts.</div>
+          <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">Bootstrap</span></div>
+          <div class="project-links"><a href="#">Live Demo</a><a href="#">GitHub</a></div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="ui">
+        <div class="project-img">🎨</div>
+        <div class="project-body">
+          <div class="project-title" data-en="Creative Portfolio" data-ur="کریٹو پورٹ فولیو">Creative Portfolio</div>
+          <div class="project-desc" data-en="Award-worthy animated portfolio design for a photographer." data-ur="ایک فوٹوگرافر کے لیے اینیمیٹڈ پورٹ فولیو ڈیزائن۔">Award-worthy animated portfolio design for a photographer.</div>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GSAP</span></div>
+          <div class="project-links"><a href="#">Live Demo</a><a href="#">GitHub</a></div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="web">
+        <div class="project-img">💬</div>
+        <div class="project-body">
+          <div class="project-title" data-en="Chat Application" data-ur="چیٹ ایپلیکیشن">Chat Application</div>
+          <div class="project-desc" data-en="Real-time messaging app with Firebase backend." data-ur="فائربیس بیک اینڈ کے ساتھ ریئل ٹائم میسجنگ ایپ۔">Real-time messaging app with Firebase backend.</div>
+          <div class="project-tags"><span class="tag">React</span><span class="tag">Firebase</span></div>
+          <div class="project-links"><a href="#">Live Demo</a><a href="#">GitHub</a></div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="app">
+        <div class="project-img">📱</div>
+        <div class="project-body">
+          <div class="project-title" data-en="Task Manager" data-ur="ٹاسک مینیجر">Task Manager</div>
+          <div class="project-desc" data-en="Productivity app with drag-and-drop task management." data-ur="ڈریگ اینڈ ڈراپ ٹاسک مینجمنٹ کے ساتھ پروڈکٹیویٹی ایپ۔">Productivity app with drag-and-drop task management.</div>
+          <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">CSS3</span></div>
+          <div class="project-links"><a href="#">Live Demo</a><a href="#">GitHub</a></div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="ui">
+        <div class="project-img">🏪</div>
+        <div class="project-body">
+          <div class="project-title" data-en="Restaurant Website" data-ur="ریستوران ویب سائٹ">Restaurant Website</div>
+          <div class="project-desc" data-en="Modern restaurant site with online reservations." data-ur="آن لائن ریزرویشن کے ساتھ جدید ریستوران سائٹ۔">Modern restaurant site with online reservations.</div>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">Bootstrap</span><span class="tag">PHP</span></div>
+          <div class="project-links"><a href="#">Live Demo</a><a href="#">GitHub</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2 data-en="My Services" data-ur="میری خدمات">My Services</h2>
+      <p data-en="What I bring to the table" data-ur="میں کیا پیش کرتا ہوں">What I bring to the table</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🎨</div>
+        <div class="service-title" data-en="Web Design" data-ur="ویب ڈیزائن">Web Design</div>
+        <div class="service-desc" data-en="Pixel-perfect, beautiful designs that captivate users and elevate brands." data-ur="پکسل پرفیکٹ، خوبصورت ڈیزائن جو صارفین کو متوجہ کرتے ہیں۔">Pixel-perfect, beautiful designs that captivate users and elevate brands.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⚡</div>
+        <div class="service-title" data-en="Frontend Dev" data-ur="فرنٹ اینڈ ڈیو">Frontend Dev</div>
+        <div class="service-desc" data-en="Lightning-fast, interactive UIs built with modern frameworks and animations." data-ur="جدید فریم ورکس اور اینیمیشنز کے ساتھ تعاملی یوزر انٹرفیس۔">Lightning-fast, interactive UIs built with modern frameworks and animations.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔧</div>
+        <div class="service-title" data-en="Backend Dev" data-ur="بیک اینڈ ڈیو">Backend Dev</div>
+        <div class="service-desc" data-en="Robust, scalable backends with PHP and Firebase for seamless functionality." data-ur="پی ایچ پی اور فائربیس کے ساتھ مضبوط بیک اینڈ۔">Robust, scalable backends with PHP and Firebase for seamless functionality.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📱</div>
+        <div class="service-title" data-en="Responsive Design" data-ur="ریسپانسیو ڈیزائن">Responsive Design</div>
+        <div class="service-desc" data-en="Flawless experience across all devices — mobile, tablet, and desktop." data-ur="موبائل، ٹیبلیٹ اور ڈیسک ٹاپ پر بے عیب تجربہ۔">Flawless experience across all devices — mobile, tablet, and desktop.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🖥️</div>
+        <div class="service-title" data-en="UI/UX Design" data-ur="یو آئی/یو ایکس">UI/UX Design</div>
+        <div class="service-desc" data-en="User-centric interfaces designed for delight, engagement, and conversion." data-ur="صارف مرکوز انٹرفیس جو خوشی اور مشغولیت کے لیے ڈیزائن کیا گیا ہے۔">User-centric interfaces designed for delight, engagement, and conversion.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🌐</div>
+        <div class="service-title" data-en="Portfolio Sites" data-ur="پورٹ فولیو سائٹس">Portfolio Sites</div>
+        <div class="service-desc" data-en="Stunning portfolio websites that showcase your work and win clients." data-ur="شاندار پورٹ فولیو ویب سائٹس جو آپ کا کام دکھاتی ہیں۔">Stunning portfolio websites that showcase your work and win clients.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2 data-en="Experience" data-ur="تجربہ">Experience</h2>
+      <p data-en="My development journey" data-ur="میرا ترقی کا سفر">My development journey</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content reveal">
+          <div class="timeline-date" data-en="2024 — Present" data-ur="۲۰۲۴ — اب تک">2024 — Present</div>
+          <div class="timeline-title" data-en="Full Stack Developer" data-ur="فل اسٹیک ڈویلپر">Full Stack Developer</div>
+          <div class="timeline-desc" data-en="Building complete web solutions from concept to deployment using React, PHP, and Firebase." data-ur="ری ایکٹ، پی ایچ پی اور فائربیس استعمال کرتے ہوئے مکمل ویب سولیوشنز بنانا۔">Building complete web solutions from concept to deployment using React, PHP, and Firebase.</div>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-spacer"></div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content reveal">
+          <div class="timeline-date" data-en="2023 — 2024" data-ur="۲۰۲۳ — ۲۰۲۴">2023 — 2024</div>
+          <div class="timeline-title" data-en="Frontend Developer" data-ur="فرنٹ اینڈ ڈویلپر">Frontend Developer</div>
+          <div class="timeline-desc" data-en="Specialized in crafting responsive, animated interfaces with HTML, CSS, and JavaScript." data-ur="ایچ ٹی ایم ایل، سی ایس ایس اور جاوا اسکرپٹ سے ریسپانسیو انٹرفیس بنانا۔">Specialized in crafting responsive, animated interfaces with HTML, CSS, and JavaScript.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content reveal">
+          <div class="timeline-date" data-en="2022 — 2023" data-ur="۲۰۲۲ — ۲۰۲۳">2022 — 2023</div>
+          <div class="timeline-title" data-en="Web Design Student" data-ur="ویب ڈیزائن طالب علم">Web Design Student</div>
+          <div class="timeline-desc" data-en="Started the development journey, mastering fundamentals and building first projects." data-ur="ترقی کا سفر شروع کیا، بنیادی باتیں سیکھیں اور پہلے پروجیکٹس بنائے۔">Started the development journey, mastering fundamentals and building first projects.</div>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES SECTION -->
+<section id="languages-section">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2 data-en="Languages" data-ur="زبانیں">Languages</h2>
+      <p data-en="Languages I communicate in" data-ur="جن زبانوں میں بات کرتا ہوں">Languages I communicate in</p>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-card reveal">
+        <div class="lang-flag">🇬🇧</div>
+        <div class="lang-name" data-en="English" data-ur="انگریزی">English</div>
+        <div class="lang-level" data-en="Professional Proficiency" data-ur="پیشہ ورانہ مہارت">Professional Proficiency</div>
+        <div class="lang-bar"><div class="lang-fill" style="width:85%"></div></div>
+      </div>
+      <div class="lang-card reveal">
+        <div class="lang-flag">🇵🇰</div>
+        <div class="lang-name" data-en="Urdu" data-ur="اردو">Urdu</div>
+        <div class="lang-level" data-en="Native Speaker" data-ur="مادری زبان">Native Speaker</div>
+        <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-title reveal">
+      <h2 data-en="Contact Me" data-ur="مجھ سے رابطہ">Contact Me</h2>
+      <p data-en="Let's build something amazing together" data-ur="آیئے مل کر کچھ شاندار بنائیں">Let's build something amazing together</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="contact-label" data-en="Email" data-ur="ای میل">Email</div><div class="contact-value">ub7941832@gmail.com</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div><div class="contact-label" data-en="Phone" data-ur="فون">Phone</div><div class="contact-value">+92 3188223896</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><div class="contact-label" data-en="Location" data-ur="مقام">Location</div><div class="contact-value">Pakistan 🇵🇰</div></div>
+        </div>
+        <div>
+          <div class="contact-label" style="margin-bottom:0.8rem" data-en="Social Media" data-ur="سوشل میڈیا">Social Media</div>
+          <div class="socials-row">
+            <a href="https://github.com/UmairBaloch07" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://instagram.com/umair_baloch_07" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/1CpfD8HBUC/" target="_blank" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/923363216135" target="_blank" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div id="form-view">
+          <div class="form-group">
+            <input type="text" class="form-input" placeholder=" " id="name">
+            <label class="form-label" for="name" data-en="Your Name" data-ur="آپ کا نام">Your Name</label>
+          </div>
+          <div class="form-group">
+            <input type="email" class="form-input" placeholder=" " id="email">
+            <label class="form-label" for="email" data-en="Your Email" data-ur="آپ کی ای میل">Your Email</label>
+          </div>
+          <div class="form-group">
+            <input type="text" class="form-input" placeholder=" " id="subject">
+            <label class="form-label" for="subject" data-en="Subject" data-ur="موضوع">Subject</label>
+          </div>
+          <div class="form-group">
+            <textarea class="form-input" placeholder=" " id="message"></textarea>
+            <label class="form-label" for="message" data-en="Your Message" data-ur="آپ کا پیغام">Your Message</label>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:0.8rem" onclick="submitForm()">
+            <i class="fas fa-paper-plane"></i>
+            <span data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</span>
+          </button>
+        </div>
+        <div class="form-success" id="form-success">
+          <div class="success-icon">✨</div>
+          <h3 style="font-family:var(--font-display);margin:1rem 0 0.5rem;color:var(--text)" data-en="Message Sent!" data-ur="پیغام بھیجا گیا!">Message Sent!</h3>
+          <p style="color:var(--text2)" data-en="Thank you! I'll get back to you soon." data-ur="شکریہ! میں جلد آپ سے رابطہ کروں گا۔">Thank you! I'll get back to you soon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">
+    <span data-en="Designed & Built with" data-ur="ڈیزائن اور بنایا گیا">Designed & Built with</span>
+    <span style="color:var(--neon-red)"> ♥ </span>
+    <span data-en="by" data-ur="از"> by </span>
+    <span style="color:var(--neon-purple);font-family:var(--font-display);font-weight:700">UMAIR</span>
+    <span> · </span>
+    <span style="color:var(--text2)">© 2025</span>
+  </div>
+</footer>
+
+<script src="app.js">
+
+</script>
+</body>
+</html>
